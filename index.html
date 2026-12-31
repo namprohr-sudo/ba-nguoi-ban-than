@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ba người bạn thân</title>
+<meta name="claude:search" content="A language practice chat app with three AI friends for Japanese, Chinese and English. It has furigana, pinyin, English translation, voice playback and gentle corrections, in a warm messenger style.">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8f5;--side:#fdeee9;--card:#fff;--ink:#35252f;--mute:#8a7480;--line:#f0dcd6;--tip:#fff3d6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#201a20;--side:#2a222a;--card:#332a33;--ink:#f7ecf1;--mute:#b7a3af;--line:#46394a;--tip:#453a22;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#201a20;--side:#2a222a;--card:#332a33;--ink:#f7ecf1;--mute:#b7a3af;--line:#46394a;--tip:#453a22;color-scheme:dark}
+*{box-sizing:border-box}html,body,#app{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 "M PLUS Rounded 1c",system-ui,sans-serif}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 12px}
+button:disabled{opacity:.5}:focus-visible{outline:2px solid var(--c,#d6457a);outline-offset:2px}
+.app{display:flex;height:100%}
+nav{width:250px;background:var(--side);padding:16px 10px;display:flex;flex-direction:column;gap:6px}
+nav h1{font-size:18px;margin:0 8px 10px}
+.f{display:flex;gap:10px;align-items:center;border:0;background:none;border-radius:18px;text-align:left;padding:8px;min-width:0}
+.f.on{background:var(--card)}
+.av{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:25px;background:var(--c)}
+.f small{display:block;color:var(--mute);font-size:12px}
+main{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
+header{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+header .sp{flex:1}
+.log{flex:1;overflow-y:auto;padding:16px}
+.row{display:flex;flex-direction:column;align-items:flex-start;margin-bottom:14px}
+.row.me{align-items:flex-end}
+.b{max-width:min(80%,520px);padding:9px 15px;border-radius:20px 20px 20px 6px;background:var(--card);border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px}
+.me .b{background:var(--c);border-color:var(--c);color:#fff;border-radius:20px 20px 6px 20px}
+ruby{line-height:2}rt{font-size:10px;color:var(--mute)}
+.act{display:flex;gap:6px;margin-top:4px}.act button{font-size:12px;padding:2px 10px}
+.note,.tip{max-width:min(80%,520px);margin-top:5px;font-size:13px;padding:7px 12px;border-radius:12px}
+.note{border-left:3px solid var(--c)}.tip{background:var(--tip)}
+.dots i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--mute);animation:d 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes d{40%{transform:translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){.dots i{animation:none}}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 14px 8px;flex:none}.chips button{white-space:nowrap;font-size:13px}
+.in{display:flex;gap:8px;padding:8px 14px 12px}
+.in input{flex:1;min-width:0;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:10px 16px;font-size:16px}
+.in button{background:var(--c);border-color:var(--c);color:#fff;font-weight:800;padding:8px 20px}
+.in .mic{background:var(--card);color:var(--ink);padding:8px 13px;touch-action:none;user-select:none}.in .mic.on{background:var(--c);color:#fff}
+.over{position:fixed;inset:0;z-index:5;background:var(--bg);display:flex;flex-direction:column;align-items:center;gap:14px;padding:calc(24px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px));overflow-y:auto;text-align:center}
+.over>*{flex:none}.orb{position:relative;margin:36px 0;width:140px;height:140px}.orb .av{width:140px;height:140px;font-size:76px;position:relative}
+.orb i{position:absolute;inset:0;border-radius:50%;border:3px solid var(--c);opacity:0}.live i{animation:w 1.8s ease-out infinite}.live i:nth-child(2){animation-delay:.6s}.live i:nth-child(3){animation-delay:1.2s}
+@keyframes w{from{transform:scale(1);opacity:.7}to{transform:scale(1.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.live i{animation:none;opacity:.6}}
+.set{width:min(440px,100%);text-align:left;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:12px 14px;display:grid;gap:8px}
+.set select{width:100%;font:inherit;color:inherit;background:var(--card);padding:6px;border-radius:8px}.set input{width:100%;accent-color:var(--c)}
+@media (max-width:640px){.app{flex-direction:column}nav{width:auto;flex-direction:row;padding:8px}nav h1,.f small{display:none}.f{flex:1;flex-direction:column;gap:2px;padding:6px;font-size:13px}.av{width:38px;height:38px;font-size:21px}.b,.note,.tip{max-width:90%}}
+</style></head><body><div id="app"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script>
+const h=React.createElement,{useState,useEffect,useRef}=React;
+const F={
+haru:{name:'Haru はる',e:'🍡',c:'#c93d72',lang:'ja-JP',sub:'Tiếng Nhật N5',read:'Furigana',
+ persona:'You are Haru, a cheerful, patient Japanese close friend who loves food, films and cafés. Write ONLY simple JLPT N5 Japanese, short sentences. Wrap EVERY kanji word as {漢字|かな}.',
+ hi:['やっほー！{元気|げんき}？{今日|きょう}は{何|なに}をした？','Heyy! How are you? What did you do today?'],
+ q:['{今日|きょう}、{何|なに}を{食|た}べる？','{週末|しゅうまつ}、どこへ{行|い}く？','{新|あたら}しい{映画|えいが}を{見|み}たよ！']},
+ming:{name:'Xiaoming 小明',e:'🐼',c:'#147a5c',lang:'zh-CN',sub:'Tiếng Trung HSK 4',read:'Pinyin',
+ persona:'You are Xiaoming (小明), a funny, energetic Chinese close friend who shares stories about outings, work and youth life. Write natural simplified Chinese at HSK 4, with an occasional mild slang word or easy idiom. Wrap EVERY Chinese word as {词|pīnyīn}; leave punctuation outside.',
+ hi:['{哈喽|hālou}！{最近|zuìjìn}{忙|máng}{什么|shénme}{呢|ne}？','Hello! What have you been busy with lately?'],
+ q:['{今天|jīntiān}{吃|chī}{什么|shénme}？','{周末|zhōumò}{去|qù}{哪儿|nǎr}{玩|wán}？','{我|wǒ}{刚|gāng}{看|kàn}{了|le}{一|yí}{部|bù}{新|xīn}{电影|diànyǐng}！']},
+alex:{name:'Alex',e:'🎧',c:'#3562c9',lang:'en-US',sub:'Tiếng Anh giao tiếp',
+ persona:'You are Alex, an open-minded, practical close friend who loves films, music, travel and studying. Text in natural casual spoken English.',
+ hi:['Heyy! What’s up? Anything fun going on lately?','“What’s up?” is a casual “How are you?”'],
+ q:['What are we eating today?','Any plans for the weekend?','I just watched a new movie!']}
+};
+const TOPICS=['🍜 Hôm nay ăn gì?','🗺️ Cuối tuần đi đâu?','🎬 Kể về phim mới xem'];
+const plain=s=>s.replace(/\{([^|{}]+)\|[^{}]*\}/g,'$1');
+function Ruby({s,on}){return s.split(/(\{[^|{}]+\|[^{}]*\})/).map((p,i)=>{const m=p.match(/^\{([^|]+)\|(.*)\}$/);return !m?p:on?h('ruby',{key:i},m[1],h('rt',null,m[2])):m[1]})}
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const api={json:async messages=>{
+ const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages})});
+ if(!r.ok)throw{code:r.status===429?'rate_limited':'upstream'};
+ const t=(await r.json()).text;return JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
+}};
+const sampleP=window.claude?window.claude.use('sample'):Promise.resolve(api);
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const synth=window.speechSynthesis;
+const norm=l=>l.replace('_','-').toLowerCase();
+const GOOD=['natural','neural','premium','siri','online','google','enhanced'];
+const score=(v,lang)=>(norm(v.lang)===lang.toLowerCase()?100:0)+GOOD.reduce((n,w,i)=>n+(v.name.toLowerCase().includes(w)?20-i:0),0);
+const voicesFor=(all,lang)=>all.filter(v=>{const l=norm(v.lang);return l.split('-')[0]===lang.slice(0,2)&&!(lang==='zh-CN'&&/hk|tw/.test(l))}).sort((a,b)=>score(b,lang)-score(a,lang));
+function App(){
+ const [id,setId]=useState('haru');
+ const [chats,setChats]=useState(()=>Object.fromEntries(Object.keys(F).map(k=>[k,load('tomo-'+k,[{r:'f',t:F[k].hi[0],en:F[k].hi[1]}])])));
+ const [read,setRead]=useState(()=>load('tomo-read',true));
+ const [text,setText]=useState(''),[busy,setBusy]=useState({}),[err,setErr]=useState({}),[open,setOpen]=useState({}),[ask,setAsk]=useState(false);
+ const [voices,setVoices]=useState([]),[cfg,setCfg]=useState(()=>load('tomo-voice',{}));
+ const [mic,setMic]=useState(false),[interim,setInterim]=useState(''),[call,setCall]=useState(false),[phase,setPhase]=useState('idle'),[settings,setSettings]=useState(false);
+ const rec=useRef(null),sess=useRef(0),held=useRef(0),chatsRef=useRef(chats),busyRef=useRef({});chatsRef.current=chats;
+ useEffect(()=>{if(!synth)return;const get=()=>setVoices(synth.getVoices());get();synth.addEventListener('voiceschanged',get);return()=>synth.removeEventListener('voiceschanged',get)},[]);
+ useEffect(()=>save('tomo-voice',cfg),[cfg]);
+ const conf=k=>({voice:'',rate:.95,pitch:1.05,...cfg[k]});
+ const tune=(k,o)=>setCfg(c=>({...c,[k]:{...c[k],...o}}));
+ function say(k,t,done){
+  if(!synth){setErr(x=>({...x,[k]:'Trình duyệt này không hỗ trợ đọc giọng nói.'}));return false}
+  synth.cancel();const c=conf(k),list=voicesFor(synth.getVoices(),F[k].lang),u=new SpeechSynthesisUtterance(plain(t));
+  const v=list.find(v=>v.voiceURI===c.voice)||list[0];u.lang=F[k].lang;if(v)u.voice=v;u.rate=c.rate;u.pitch=c.pitch;
+  if(done)u.onend=u.onerror=done;window._utter=u;synth.speak(u);return true;
+ }
+ function stopMic(){const r=rec.current;rec.current=null;if(r)r.abort();setMic(false);setInterim('')}
+ function listen(k,done,none){
+  stopMic();
+  const fail=m=>{setErr(x=>({...x,[k]:m}));none&&none()};
+  if(!SR)return fail('Trình duyệt này không hỗ trợ nhận giọng nói (hãy thử Chrome, Edge hoặc Safari). Bạn vẫn có thể gõ chữ.');
+  const r=new SR();let out='';r.lang=F[k].lang;r.interimResults=true;
+  r.onresult=e=>{out=Array.from(e.results).map(x=>x[0].transcript).join('');setInterim(out)};
+  r.onerror=e=>{if(e.error==='aborted'||e.error==='no-speech')return;out='';setErr(x=>({...x,[k]:e.error==='not-allowed'?'Chưa dùng được micro. Hãy cho phép micro; trong app Claude thì tính năng này không chạy, hãy mở bằng trình duyệt.':e.error==='audio-capture'?'Không tìm thấy micro.':'Không nhận được giọng nói, hãy thử lại.'}))};
+  r.onend=()=>{if(rec.current!==r)return;rec.current=null;setMic(false);setInterim('');out.trim()?done(out):none&&none()};
+  rec.current=r;setErr(x=>({...x,[k]:''}));setMic(true);
+  try{r.start()}catch(e){rec.current=null;setMic(false);fail('Không bật được micro, hãy bấm lại.')}
+ }
+ function hush(){sess.current++;stopMic();if(synth)synth.cancel();setPhase('idle')}
+ function turn(k){
+  hush();const s=sess.current,live=()=>s===sess.current;setPhase('listening');
+  listen(k,async t=>{if(!live())return;setPhase('thinking');const a=await send(k,t);if(!live())return;
+   if(a&&say(k,a,()=>{if(live())turn(k)}))setPhase('speaking');else setPhase('idle')},()=>{if(live())setPhase('idle')});
+ }
+ const toggleMic=()=>mic?rec.current&&rec.current.stop():(synth&&synth.cancel(),listen(id,t=>send(id,t)));
+ const end=useRef(null),f=F[id],msgs=chats[id],last=msgs[msgs.length-1];
+ useEffect(()=>{Object.keys(F).forEach(k=>save('tomo-'+k,chats[k]))},[chats]);
+ useEffect(()=>save('tomo-read',read),[read]);
+ useEffect(()=>{end.current.scrollIntoView({block:'nearest'})},[id,msgs.length,busy[id]]);
+ async function reply(k,list){
+  let out=null;busyRef.current[k]=true;setBusy(b=>({...b,[k]:true}));setErr(e=>({...e,[k]:''}));
+  try{
+   const sample=await sampleP;
+   if(!sample)throw{code:'none'};
+   const rules=F[k].persona+` Chat like a real friend: 1-3 short sentences, react, share a bit about yourself, keep the talk going. Remember the history. The learner may mix in Vietnamese or English; still answer in your language.
+Reply with only JSON: {"reply":string,"en":string,"tip":null or {"better":string,"why":string}}.
+"en": ${k==='alex'?'very short simple-English explanation of any slang or harder phrase in reply (or a plain paraphrase)':'natural English translation of reply'}.
+"tip": only if the learner's LAST message has a grammar mistake or unnatural wording, or was not in your language; "better" is the natural sentence in your language (no braces), "why" is one short sentence in English. Otherwise null. Never write Vietnamese. Never put corrections inside "reply".`;
+   const turns=list.slice(-24).map(m=>({role:m.r==='me'?'user':'assistant',content:m.r==='me'?plain(m.t):JSON.stringify({reply:m.t})}));
+   const d=await sample.json([{role:'user',content:rules},...turns],{cache:false});
+   if(!d||typeof d.reply!=='string')throw{code:'invalid_json'};
+   setChats(c=>{const a=c[k].slice(),i=a.length-1;if(d.tip&&d.tip.better)a[i]={...a[i],tip:{better:String(d.tip.better),why:String(d.tip.why||'')}};a.push({r:'f',t:d.reply,en:String(d.en||'')});return{...c,[k]:a}});
+   out=d.reply;
+  }catch(e){
+   const m={none:'Chưa kết nối được AI. Hãy mở trang này trong Claude.',not_granted:'Bạn chưa cho phép trang dùng Claude. Tải lại trang để cấp quyền.',rate_limited:'Nhắn hơi nhanh hoặc đã hết lượt dùng. Đợi một chút rồi thử lại.'};
+   setErr(x=>({...x,[k]:m[e&&e.code]||'Tin nhắn chưa được trả lời. Bấm “Thử lại”.'}));
+  }
+  busyRef.current[k]=false;setBusy(b=>({...b,[k]:false}));return out;
+ }
+ function send(k,t){t=t.trim();if(!t||busyRef.current[k])return Promise.resolve(null);const list=[...chatsRef.current[k],{r:'me',t}];chatsRef.current={...chatsRef.current,[k]:list};setChats(c=>({...c,[k]:list}));setText('');return reply(k,list)}
+ return h('div',{className:'app',style:{'--c':f.c}},
+  h('nav',null,h('h1',null,'Bạn thân của tôi'),Object.entries(F).map(([k,x])=>h('button',{key:k,className:'f'+(k===id?' on':''),onClick:()=>{stopMic();setId(k);setAsk(false);setText('')}},
+   h('span',{className:'av',style:{'--c':x.c}},x.e),h('span',null,x.name,h('small',null,x.sub))))),
+  h('main',null,
+   h('header',null,h('span',{className:'av'},f.e),h('b',null,f.name),h('span',{className:'sp'}),
+    h('button',{disabled:busy[id],onClick:()=>{setCall(true);if(synth)synth.speak(new SpeechSynthesisUtterance(''));turn(id)}},'📞 Call Mode'),
+    h('button',{'aria-label':'Cài đặt giọng nói',onClick:()=>{stopMic();setSettings(true)}},'⚙️ Giọng'),
+    f.read&&h('button',{'aria-pressed':read,onClick:()=>setRead(!read)},f.read+(read?': bật':': tắt')),
+    h('button',{disabled:busy[id],onClick:()=>{if(!ask)return setAsk(true);setChats(c=>({...c,[id]:[{r:'f',t:f.hi[0],en:f.hi[1]}]}));setOpen({});setErr({});setAsk(false)}},ask?'Xác nhận xoá?':'Xoá chat')),
+   h('div',{className:'log','aria-live':'polite'},
+    msgs.map((m,i)=>{const key=id+i;return h('div',{key,className:'row'+(m.r==='me'?' me':'')},
+     h('div',{className:'b',lang:f.lang},h(Ruby,{s:m.t,on:read})),
+     m.r==='f'&&h('div',{className:'act'},
+      m.en&&h('button',{onClick:()=>setOpen(o=>({...o,[key]:!o[key]}))},'Translate / Dịch'),
+      h('button',{'aria-label':'Nghe phát âm',onClick:()=>say(id,m.t)},'🔊')),
+     open[key]&&h('div',{className:'note'},m.en),
+     m.tip&&h('div',{className:'tip',lang:'en'},'💡 Tip: ',h('b',null,m.tip.better),h('div',null,m.tip.why)))}),
+    busy[id]&&h('div',{className:'row'},h('div',{className:'b dots','aria-label':f.name+' đang gõ'},h('i'),h('i'),h('i')),h('small',null,f.name+' đang gõ…')),
+    err[id]&&h('div',{className:'tip',role:'alert'},err[id],' ',last.r==='me'&&h('button',{onClick:()=>reply(id,msgs)},'Thử lại')),
+    h('div',{ref:end})),
+   h('div',{className:'chips'},TOPICS.map((t,i)=>h('button',{key:t,disabled:busy[id],onClick:()=>send(id,f.q[i])},t))),
+   h('div',{className:'in'},
+    h('button',{className:'mic'+(mic?' on':''),'aria-label':'Nói bằng micro','aria-pressed':mic,disabled:busy[id],
+     onPointerDown:()=>{held.current=Date.now();toggleMic()},
+     onPointerUp:()=>{if(Date.now()-held.current>600&&rec.current)rec.current.stop()},
+     onClick:e=>{if(e.detail===0)toggleMic()}},'🎙️'),
+    h('input',{value:mic?interim:text,readOnly:mic,'aria-label':'Tin nhắn',placeholder:'Nhắn cho '+f.name+'…',onChange:e=>setText(e.target.value),onKeyDown:e=>{if(e.key==='Enter'&&!e.nativeEvent.isComposing&&e.keyCode!==229)send(id,text)}}),
+    h('button',{disabled:busy[id]||!text.trim(),onClick:()=>send(id,text)},'Gửi'))),
+  call&&h('div',{className:'over',role:'dialog','aria-label':'Cuộc gọi với '+f.name},
+   h('h2',null,f.name),
+   h('div',{className:'orb'+(phase==='listening'||phase==='speaking'?' live':'')},h('i'),h('i'),h('i'),h('span',{className:'av'},f.e)),
+   h('b',{'aria-live':'polite'},{idle:'Bấm micro để nói',listening:'Đang nghe bạn…',thinking:f.name+' đang nghĩ…',speaking:f.name+' đang nói…'}[phase]),
+   interim&&h('div',null,interim),
+   msgs.slice(-2).map((m,i)=>h('div',{key:msgs.length+'-'+i},h('div',{className:'set',lang:f.lang},h('span',null,m.r==='me'?'Bạn: ':f.e+' ',h(Ruby,{s:m.t,on:read}))),m.tip&&h('div',{className:'tip'},'💡 ',m.tip.better,' (',m.tip.why,')'))),
+   err[id]&&h('div',{className:'tip',role:'alert'},err[id]),
+   h('div',{className:'act'},
+    h('button',{disabled:phase==='thinking',onClick:()=>phase==='listening'?rec.current&&rec.current.stop():turn(id)},phase==='listening'?'✋ Nói xong':'🎙️ Nói'),
+    phase!=='idle'&&h('button',{onClick:hush},'⏸ Tạm dừng'),
+    h('button',{onClick:()=>{hush();setCall(false)}},'📵 Kết thúc'))),
+  settings&&h('div',{className:'over',role:'dialog','aria-label':'Cài đặt giọng nói'},
+   h('h2',null,'Cài đặt giọng nói'),
+   Object.entries(F).map(([k,x])=>{const c=conf(k),list=voicesFor(voices,x.lang);return h('div',{key:k,className:'set'},h('b',null,x.e+' '+x.name),
+    h('select',{'aria-label':'Giọng của '+x.name,value:c.voice,onChange:e=>tune(k,{voice:e.target.value})},h('option',{value:''},'Tự động'+(list[0]?': '+list[0].name:'')),list.map(v=>h('option',{key:v.voiceURI,value:v.voiceURI},v.name+' ('+v.lang+')'))),
+    !list.length&&h('small',null,'Máy chưa có giọng '+x.lang+'. Hãy cài thêm trong phần giọng nói của hệ điều hành.'),
+    [['rate','Tốc độ',.7,1.2],['pitch','Độ cao',.8,1.3]].map(([key,label,min,max])=>h('label',{key},label+': '+c[key].toFixed(2)+'x',h('input',{type:'range',min,max,step:.05,value:c[key],onChange:e=>tune(k,{[key]:+e.target.value})}))),
+    h('button',{onClick:()=>say(k,x.hi[0])},'▶ Nghe thử'))}),
+   h('button',{onClick:()=>{synth&&synth.cancel();setSettings(false)}},'Xong')));
+}
+ReactDOM.createRoot(document.getElementById('app')).render(h(App));
+</script></body></html>
